@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftyMart - Handmade Crafts Store</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; }
+        header { background: #8B4513; color: white; padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 2rem; }
+        nav a { color: white; text-decoration: none; }
+        .hero { background: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center/cover; height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; margin-top: 60px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+        #products { background: #f8f8f8; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .product { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s; }
+        .product:hover { transform: translateY(-5px); }
+        .product img { width: 100%; height: 250px; object-fit: cover; border-radius: 8px; }
+        .price { font-size: 1.5rem; color: #8B4513; font-weight: bold; margin: 1rem 0; }
+        .add-to-cart { background: #28a745; color: white; padding: 0.8rem 2rem; border: none; border-radius: 25px; cursor: pointer; font-size: 1rem; }
+        #cart { background: #fff; }
+        .cart-items { margin-top: 2rem; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid #eee; }
+        .checkout-btn { background: #007bff; color: white; padding: 1.5rem; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-size: 1.2rem; margin-top: 2rem; }
+        #product-detail { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; }
+        .detail-content { background: white; margin: 5% auto; padding: 2rem; max-width: 500px; border-radius: 12px; position: relative; }
+        .close { position: absolute; top: 1rem; right: 1.5rem; font-size: 2rem; cursor: pointer; }
+        footer { background: #333; color: white; text-align: center; padding: 2rem; }
+        @media (max-width: 768px) { .hero h1 { font-size: 2rem; } nav ul { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h2>🛍️ CraftyMart</h2>
+            <ul>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#cart">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Welcome to CraftyMart</h1>
+            <p>Discover unique handmade crafts & artisan products</p>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2>Featured Products</h2>
+        <div class="products-grid">
+            <div class="product" data-name="Handmade Ceramic Mug" data-price="24.99" data-img="https://images.unsplash.com/photo-1570784332177-f9a7813b94a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+                <img src="https://i.pinimg.com/originals/2a/22/46/2a22468452bb76872f8232b7fdacb59b.jpg" alt="Ceramic Mug">
+                <h3>Handmade Ceramic Mug</h3>
+                <p>Unique pottery with earthy tones</p>
+                <div class="price">$24.99</div>
+                <button class="add-to-cart" onclick="addToCart('Handmade Ceramic Mug', 24.99)">Add to Cart</button>
+            </div>
+            <div class="product" data-name="Wooden Jewelry Box" data-price="49.99" data-img="https://images.unsplash.com/photo-1589485516354-7fb0c0e3de59?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+                <img src="https://i.etsystatic.com/17582483/r/il/07499f/1530102054/il_fullxfull.1530102054_d9ql.jpg" alt="Jewelry Box">
+                <h3>Wooden Jewelry Box</h3>
+                <p>Handcrafted walnut with velvet lining</p>
+                <div class="price">$49.99</div>
+                <button class="add-to-cart" onclick="addToCart('Wooden Jewelry Box', 49.99)">Add to Cart</button>
+            </div>
+            <div class="product" data-name="Macrame Wall Hanging" data-price="35.00" data-img="https://images.unsplash.com/photo-1608442992472-966e56330164?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+                <img src="https://sarahmaker.com/wp-content/uploads/2021/07/macrame-wall-hanging-768x1024.jpg.webp" alt="Macrame Hanging">
+                <h3>Macrame Wall Hanging</h3>
+                <p>Bohemian cotton rope art piece</p>
+                <div class="price">$35.00</div>
+                <button class="add-to-cart" onclick="addToCart('Macrame Wall Hanging', 35.00)">Add to Cart</button>
+            </div>
+            <div class="product" data-name="Leather Keychain" data-price="12.99" data-img="https://images.unsplash.com/photo-1608043152266-431a60960347?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+                <img src="https://i.etsystatic.com/12648545/r/il/622487/1398662871/il_fullxfull.1398662871_hdve.jpg" alt="Keychain">
+                <h3>Leather Keychain</h3>
+                <p>Personalized genuine leather</p>
+                <div class="price">$12.99</div>
+                <button class="add-to-cart" onclick="addToCart('Leather Keychain', 12.99)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="cart">
+        <h2>Shopping Cart</h2>
+        <div class="cart-items" id="cart-items"></div>
+        <div style="margin-top: 2rem;">
+            <h3>Total: $<span id="cart-total">0.00</span></h3>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </section>
+
+    <div id="product-detail">
+        <div class="detail-content">
+            <span class="close" onclick="closeDetail()">&times;</span>
+            <img id="detail-img" src="" alt="" style="width:100%; border-radius:8px;">
+            <h3 id="detail-name"></h3>
+            <p id="detail-price"></p>
+            <button class="add-to-cart" style="width:100%; margin-top:1rem;" onclick="addToCartFromDetail()">Add to Cart</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CraftyMart. Unique handmade crafts for every home.</p>
+    </footer>
+
+    <script>
+        let cart = [];
+        
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateCart();
+            alert(`${name} added to cart!`);
+        }
+        
+        function updateCart() {
+            document.getElementById('cart-count').textContent = cart.length;
+            const cartItems = document.getElementById('cart-items');
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cart-total').textContent = total.toFixed(2);
+            
+            cartItems.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <span>${item.name}</span>
+                    <span>$${item.price.toFixed(2)} <button onclick="removeFromCart(${index})">Remove</button></span>
+                </div>
+            `).join('');
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+        
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            alert(`Thank you for your order! Total: $${document.getElementById('cart-total').textContent}`);
+            cart = [];
+            updateCart();
+        }
+        
+        document.querySelectorAll('.product img').forEach(img => {
+            img.onclick = function() {
+                const product = img.closest('.product');
+                document.getElementById('detail-img').src = product.dataset.img;
+                document.getElementById('detail-name').textContent = product.dataset.name;
+                document.getElementById('detail-price').textContent = `$${product.dataset.price}`;
+                document.getElementById('product-detail').style.display = 'block';
+            };
+        });
+        
+        function closeDetail() {
+            document.getElementById('product-detail').style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            if (event.target.id === 'product-detail') closeDetail();
+        }
+    </script>
+</body>
+</html>
